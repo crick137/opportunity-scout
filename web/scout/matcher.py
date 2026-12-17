@@ -56,8 +56,8 @@ def match_one(profile: Profile, opp: dict, today: date) -> Match:
     actions: list[str] = []
 
     days_left = _days_left(opp["deadline"], today)
-    if days_left < 0:
-        return Match(opp, "blocked", 0, [f"Deadline passed ({opp['deadline']})"], [], days_left)
+    if days_left < 0 or opp.get("closed"):
+        return Match(opp, "closed", 0, [f"Applications closed {opp['deadline']}"], ["Watch the official page for the next round"], days_left)
 
     if opp.get("age_max") is not None and profile.age > opp["age_max"]:
         blockers.append(f"Age {profile.age} exceeds limit {opp['age_max']}")
@@ -110,7 +110,7 @@ def match_all(profile: Profile, today: date | None = None) -> list[Match]:
     results = [match_one(profile, opp, today) for opp in load_opportunities()]
     # Eligible first (by score, then deadline), then blocked (by deadline).
     results.sort(key=lambda m: (
-        0 if m.status == "eligible" else 1,
+        0 if m.status == "eligible" else 1 if m.status == "blocked" else 2,
         -m.score,
         m.days_left if m.days_left is not None else 9999,
     ))

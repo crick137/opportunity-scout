@@ -22,44 +22,102 @@ from scout.matcher import Profile
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Opportunity Scout — AI Agent Demo</title>
+<meta name="description" content="Opportunity Scout — an AI agent that checks scholarships, grants and internships against a student's real profile and builds a dated action plan.">
+<title>Opportunity Scout — Find what you can actually win</title>
 <style>
-:root{--bg:#0b1020;--card:#141b33;--line:#26305a;--txt:#eef1ff;--mut:#9aa6d6;--acc:#5eead4;--warn:#fbbf24;--bad:#f87171}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
-h1{font-size:34px;margin:0 0 6px}.sub{color:var(--mut);max-width:760px;line-height:1.55}
-.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--acc);font-size:12px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:22px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
-input,select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#0e1430;color:var(--txt)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}.check input{width:auto}
-button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--acc);color:#04241d;font-weight:700;font-size:15px;cursor:pointer}
-.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.presets button{width:auto;margin:0;padding:7px 10px;font-size:12px;background:#0e1430;color:var(--txt);border:1px solid var(--line)}
-h2{font-size:19px;margin:4px 0 12px}h3{font-size:15px;color:var(--mut);margin:20px 0 8px}
-.item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
-.item b{font-size:15px}.meta{color:var(--mut);font-size:13px;margin-top:3px;line-height:1.5}
-.score{float:right;background:#063f35;color:var(--acc);border-radius:8px;padding:2px 8px;font-weight:700}
-.blocker{color:var(--bad);font-size:13px;margin-top:5px}.fix{color:var(--warn);font-size:13px;margin-top:3px}
-a{color:var(--acc)} .stats{display:flex;gap:12px;flex-wrap:wrap}.stat{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.stat b{font-size:22px;display:block}.stat span{color:var(--mut);font-size:12px}
-.foot{color:var(--mut);font-size:12px;margin-top:26px;line-height:1.6}
+:root{--bg:#070b16;--bg2:#0b1224;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.11);--txt:#f2f5ff;--mut:#a7b2d8;--dim:#7783ad;--teal:#2dd4bf;--gold:#f5c66b;--rose:#fb7185;--violet:#a78bfa;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;color:var(--txt);background:radial-gradient(900px 520px at 85% -10%,rgba(45,212,191,.20),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(167,139,250,.18),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));min-height:100vh}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 70px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{display:flex;gap:11px;align-items:center;font-weight:800;letter-spacing:.2px}
+.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--violet));display:grid;place-items:center;color:#06121a;font-size:19px}
+.navtag{color:var(--mut);font-size:13px;border:1px solid var(--line);padding:7px 12px;border-radius:999px;background:var(--card)}
+.hero{padding:44px 0 30px;max-width:860px}
+.eyebrow{color:var(--teal);font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.04;margin:14px 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--mut);font-size:clamp(16px,2vw,19px);line-height:1.65;margin:0;max-width:760px}
+.lede b{color:var(--txt)}
+.herocta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--teal),#5eead4);color:#04241d}
+.btn.ghost{background:var(--card);color:var(--txt);border-color:var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.step .n{width:28px;height:28px;border-radius:9px;background:rgba(45,212,191,.15);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:10px}
+.step b{display:block;margin-bottom:5px}.step p{margin:0;color:var(--mut);font-size:14px;line-height:1.55}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:18px;margin-top:26px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;backdrop-filter:blur(8px)}
+.panel h2{margin:0 0 4px;font-size:20px}.hint{color:var(--dim);font-size:13px;line-height:1.5;margin:0 0 14px}
+.presets{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:6px}
+.presets button{text-align:left;padding:11px 13px;border-radius:11px;background:var(--card2);border:1px solid var(--line);color:var(--txt);cursor:pointer;font-size:14px}
+.presets button:hover{border-color:var(--teal)}
+.presets button.active{border-color:var(--teal);background:rgba(45,212,191,.12)}
+.presets small{display:block;color:var(--dim);margin-top:2px;font-size:12px}
+label{display:block;font-size:12.5px;color:var(--mut);margin:14px 0 5px;font-weight:600;letter-spacing:.02em}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--txt);font-size:15px}
+input:focus,select:focus{outline:2px solid rgba(45,212,191,.55);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.check{display:flex;gap:9px;align-items:center;margin-top:14px;font-size:14.5px;color:var(--txt)}
+.check input{width:18px;height:18px;accent-color:var(--teal)}
+.submit{margin-top:20px;width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--teal),#5eead4);color:#04241d;font-weight:800;font-size:16px;cursor:pointer}
+.submit:hover{filter:brightness(1.06)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:14px 0 4px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(0,0,0,.22)}
+.stat b{font-size:28px;display:block;line-height:1}.stat span{color:var(--mut);font-size:12px}
+.stat.ok b{color:var(--teal)}.stat.warn b{color:var(--gold)}.stat.closed b{color:var(--dim)}
+h3.sec{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin:26px 0 11px}
+.item{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:11px;background:rgba(0,0,0,.20)}
+.item.eligible{border-left:3px solid var(--teal)}
+.item.blocked{border-left:3px solid var(--gold)}
+.item.closed{opacity:.62;border-left:3px solid var(--dim)}
+.itop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.itop b{font-size:16px;line-height:1.35}
+.score{flex:none;background:rgba(45,212,191,.16);color:var(--teal);border-radius:9px;padding:4px 10px;font-weight:800;font-size:14px}
+.pill{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.pill.closed{color:var(--dim)}.pill.blocked{color:var(--gold);border-color:rgba(245,198,107,.4)}
+.meta{color:var(--mut);font-size:13.5px;margin-top:6px;line-height:1.6}
+.funding{color:var(--txt)}
+.due{font-weight:700}.due.soon{color:var(--gold)}.due.over{color:var(--dim)}
+.blocker{color:var(--rose);font-size:13.5px;margin-top:7px;line-height:1.5}
+.fix{color:var(--gold);font-size:13.5px;margin-top:4px;line-height:1.5}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}
+.week .item{margin:0;border-left:3px solid var(--violet)}
+.unblock{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.unlock{flex:none;text-align:center}.unlock b{font-size:22px;color:var(--teal);display:block;line-height:1}.unlock span{font-size:11px;color:var(--mut)}
+.empty{color:var(--mut);border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:14px;line-height:1.6}
+.foot{color:var(--dim);font-size:13px;margin-top:34px;line-height:1.7;border-top:1px solid var(--line);padding-top:20px}
+.loading{color:var(--mut);padding:18px 0}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.navtag{display:none}.hero{padding-top:26px}}
 </style></head><body><div class="wrap">
-<span class="badge">Dubai Create AI Agents Championship · Best Youth AI Agent · Demo</span>
-<h1>Opportunity Scout</h1>
-<p class="sub">An AI agent that finds scholarships, grants, olympiads and paid internships a student can
-<b>actually</b> win. Give it a profile — it checks every opportunity against age, education, language
-and documents on hand, says plainly what is eligible, what is blocked and why, and turns it into a
-dated action plan.</p>
+<nav><div class="logo"><span class="mark">◎</span> Opportunity Scout</div>
+<span class="navtag">Dubai Create AI Agents Championship · Best Youth AI Agent</span></nav>
 
-<div class="grid">
-<section class="card"><h2>Student profile</h2>
+<header class="hero">
+<div class="eyebrow">An AI agent for students the system overlooks</div>
+<h1>Find the scholarships you can <em>actually win.</em></h1>
+<p class="lede">Most students never apply — not for lack of talent, but because nobody tells them
+which doors are open <b>for someone exactly like them</b>. Opportunity Scout checks every
+scholarship, grant, olympiad and paid internship against a student's real profile — age, education,
+language, documents on hand — then says plainly: <b>eligible now</b>, <b>blocked and why</b>, and
+<b>the one fix that unlocks several doors at once</b>. No false hope. A dated action plan.</p>
+<div class="herocta"><a class="btn primary" href="#demo">Try the live demo ↓</a>
+<a class="btn ghost" href="#how">How it works</a></div>
+<div class="steps" id="how">
+<div class="step"><div class="n">1</div><b>Profile in</b><p>Age, education, language scores, passport and transcript — the facts that quietly decide eligibility.</p></div>
+<div class="step"><div class="n">2</div><b>Every rule checked</b><p>Each opportunity is tested rule by rule and ranked. Closed rounds are marked closed, never dressed up as open.</p></div>
+<div class="step"><div class="n">3</div><b>A plan, not a list</b><p>What to do this week, and which single document or test unlocks the most doors.</p></div>
+</div></header>
+
+<main class="grid" id="demo">
+<section class="panel"><h2>Student profile</h2>
+<p class="hint">Pick a sample student, or edit the facts and re-run. The plan updates instantly.</p>
 <div class="presets">
-<button type="button" data-preset="vocational">Vocational, no IELTS</button>
-<button type="button" data-preset="undergrad">Undergrad, IELTS 6.5</button>
-<button type="button" data-preset="highschool">High school</button>
+<button type="button" data-preset="vocational" class="active">Vocational college, no IELTS<small>20 · China · no transcript on hand</small></button>
+<button type="button" data-preset="undergrad">Undergraduate, IELTS 6.5<small>19 · China · transcript ready</small></button>
+<button type="button" data-preset="highschool">High school, no passport yet<small>17 · Egypt · IELTS 6.0</small></button>
 </div>
 <form id="f">
 <label>Name</label><input name="name" value="Alex Chen (sample student)">
@@ -70,23 +128,25 @@ dated action plan.</p>
 <option value="vocational_college" selected>Vocational college</option>
 <option value="undergraduate">Undergraduate</option></select>
 <label>Field of study</label><input name="field" value="Virtual Reality Technology">
-<div class="row"><div><label>IELTS score (blank = none)</label><input name="english_ielts" type="number" step="0.5" min="0" max="9" placeholder="none"></div>
+<div class="row"><div><label>IELTS (blank = none)</label><input name="english_ielts" type="number" step="0.5" min="0" max="9" placeholder="none"></div>
 <div><label>German level</label><select name="german_level">
 <option value="">None</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></div></div>
 <label>High-school average % (blank = unknown)</label><input name="high_school_grade_pct" type="number" min="0" max="100" placeholder="unknown">
 <label class="check"><input type="checkbox" name="has_passport" checked> Has passport</label>
 <label class="check"><input type="checkbox" name="has_high_school_transcript"> Has high-school transcript</label>
-<button type="submit">Scout my opportunities</button>
+<button class="submit" type="submit">Scout my opportunities</button>
 </form></section>
 
-<section class="card" id="out"><h2>Action plan</h2><p class="meta">Loading sample plan…</p></section>
-</div>
+<section class="panel" id="out"><h2>Action plan</h2><p class="loading">Scouting…</p></section>
+</main>
 
-<p class="foot">Demo data: a starter set of 10 real, verified opportunities (Türkiye Burslari, Stipendium
-Hungaricum, Romanian MFA, Russian Government Scholarship, RUDN Open Olympiad, LFX Mentorship, Global UGRAD,
-Google Summer of Code, Ausbildung, KNB Indonesia), each linked to its official page. Deadlines change —
-always confirm on the official page before applying. The full version adds web monitoring so the database
-refreshes itself, plus application drafting.</p>
+<p class="foot"><b>Demo data, honestly labelled.</b> This prototype runs on a starter set of 10 real
+opportunities — Türkiye Burslari, Stipendium Hungaricum, Romanian MFA, Russian Government Scholarship,
+RUDN Open Olympiad, LFX Mentorship, Global UGRAD, Google Summer of Code, Ausbildung and KNB Indonesia —
+each linked to its official page. Deadlines move and rounds close (the LFX winter round above is already
+closed and shown as such): always confirm dates and rules on the official page before applying.
+The full version adds continuous web monitoring so the database refreshes itself, deadline alerts, and
+application drafting. Built by a vocational-college student who needed exactly this tool.</p>
 </div>
 <script>
 const PRESETS={
@@ -103,34 +163,60 @@ function profile(){const d=new FormData(f);return{
  high_school_grade_pct:d.get('high_school_grade_pct')===''?null:+d.get('high_school_grade_pct'),
  has_passport:!!d.get('has_passport'),has_high_school_transcript:!!d.get('has_high_school_transcript'),
  free_only:true};}
-function item(e,blocked){return `<div class="item">${blocked?'':`<span class="score">${e.score}</span>`}
- <b>${esc(e.name)}</b><div class="meta">${esc(e.country)} · ${esc(e.kind)} · deadline ${esc(e.deadline)}
- (${e.days_left} days left)<br>Funding: ${esc(e.funding)}<br>
- <a href="${esc(e.url)}" target="_blank" rel="noopener">Official page</a></div>
- ${e.blockers.map(b=>`<div class="blocker">Blocked: ${esc(b)}</div>`).join('')}
- ${e.next_actions.map(a=>`<div class="fix">→ ${esc(a)}</div>`).join('')}</div>`;}
-async function run(){out.innerHTML='<h2>Action plan</h2><p class="meta">Scouting…</p>';
+function due(e){if(e.status==='closed'||e.days_left<0)return `<span class="due over">closed ${esc(e.deadline)}</span>`;
+ const cls=e.days_left<=45?'due soon':'due';
+ return `<span class="${cls}">deadline ${esc(e.deadline)} · ${e.days_left} days left</span>`;}
+function item(e){const badge=e.status==='eligible'?`<span class="score">${e.score}</span>`
+ :`<span class="pill ${e.status}">${e.status}</span>`;
+ return `<article class="item ${e.status}"><div class="itop"><b>${esc(e.name)}</b>${badge}</div>
+ <div class="meta">${esc(e.country)} · ${esc(e.kind)} · ${due(e)}<br>
+ <span class="funding">${esc(e.funding)}</span><br>
+ <a href="${esc(e.url)}" target="_blank" rel="noopener">Official page ↗</a></div>
+ ${e.blockers.map(b=>`<div class="blocker">✕ ${esc(b)}</div>`).join('')}
+ ${e.next_actions.map(a=>`<div class="fix">→ ${esc(a)}</div>`).join('')}</article>`;}
+async function run(){out.innerHTML='<h2>Action plan</h2><p class="loading">Scouting…</p>';
  try{const r=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},
  body:JSON.stringify(profile())});const p=await r.json();
- out.innerHTML=`<h2>Plan for ${esc(p.student)} <span class="meta">(as of ${esc(p.as_of)})</span></h2>
- <div class="stats"><div class="stat"><b>${p.summary.eligible}</b><span>eligible now</span></div>
- <div class="stat"><b>${p.summary.blocked}</b><span>blocked, with fixes</span></div>
- <div class="stat"><b>${p.summary.total}</b><span>checked</span></div></div>
- <h3>Eligible now (ranked)</h3>${p.eligible.length?p.eligible.map(e=>item(e)).join(''):'<p class="meta">None yet — see the unblock actions below.</p>'}
- <h3>This week</h3>${p.this_week.length?p.this_week.map(w=>`<div class="item"><b>${esc(w.opportunity)}</b>
- <div class="meta">${esc(w.action)} · deadline ${esc(w.deadline)} (${w.days_left} days left)</div></div>`).join(''):'<p class="meta">Nothing urgent.</p>'}
- <h3>One fix unlocks several doors</h3>${p.top_unblock_actions.map(u=>`<div class="item"><b>${esc(u.action)}</b>
- <div class="meta">Unlocks ${u.unlocks} opportunit${u.unlocks===1?'y':'ies'}</div></div>`).join('')||'<p class="meta">No blockers.</p>'}
- <h3>Blocked — and the exact fix</h3>${p.blocked.map(e=>item(e,true)).join('')}`;
+ const closed=p.closed||[];
+ out.innerHTML=`<h2>Plan for ${esc(p.student)}</h2>
+ <p class="hint">Checked against every rule in the demo set · as of ${esc(p.as_of)}</p>
+ <div class="stats">
+ <div class="stat ok"><b>${p.summary.eligible}</b><span>eligible now</span></div>
+ <div class="stat warn"><b>${p.summary.blocked}</b><span>blocked, with fixes</span></div>
+ <div class="stat closed"><b>${p.summary.closed??closed.length}</b><span>round closed</span></div>
+ <div class="stat"><b>${p.summary.total}</b><span>opportunities checked</span></div></div>
+
+ <h3 class="sec">This week</h3>
+ ${p.this_week.length?`<div class="week">${p.this_week.map(w=>`<article class="item">
+ <b>${esc(w.opportunity)}</b><div class="meta">${esc(w.action)}<br>
+ <span class="due ${w.days_left<=45?'soon':''}">deadline ${esc(w.deadline)} · ${w.days_left} days left</span></div></article>`).join('')}</div>`
+ :'<div class="empty">Nothing eligible is due soon. Start with the unblock actions below — they open next round\u2019s doors.</div>'}
+
+ <h3 class="sec">Eligible now, ranked</h3>
+ ${p.eligible.length?p.eligible.map(item).join('')
+ :'<div class="empty">No open door matches this profile yet. That is exactly the moment the fixes below matter most.</div>'}
+
+ <h3 class="sec">One fix unlocks several doors</h3>
+ ${p.top_unblock_actions.length?p.top_unblock_actions.map(u=>`<article class="item unblock">
+ <div><b>${esc(u.action)}</b></div>
+ <div class="unlock"><b>${u.unlocks}</b><span>door${u.unlocks===1?'':'s'} unlocked</span></div></article>`).join('')
+ :'<div class="empty">No blockers — every open opportunity is already within reach.</div>'}
+
+ <h3 class="sec">Blocked — and the exact fix</h3>
+ ${p.blocked.length?p.blocked.map(item).join(''):'<div class="empty">Nothing blocked.</div>'}
+
+ ${closed.length?`<h3 class="sec">Closed rounds, shown honestly</h3>${closed.map(item).join('')}`:''}`;
  }catch(err){out.innerHTML='<h2>Action plan</h2><p class="blocker">Could not reach the agent. Please retry.</p>';}}
 f.addEventListener('submit',e=>{e.preventDefault();run();});
 document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('active',x===b));
  const p=PRESETS[b.dataset.preset];
  for(const k in p){const el=f.elements[k];if(!el)continue;
   if(el.type==='checkbox')el.checked=!!p[k];else el.value=p[k];}
  run();}));
 run();
-</script></body></html>"""
+</script></body></html>
+"""
 
 
 def plan_for(data: dict) -> dict:

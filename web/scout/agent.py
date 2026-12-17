@@ -18,6 +18,7 @@ def build_plan(profile: Profile, today: date | None = None) -> dict:
 
     eligible = [m for m in matches if m.status == "eligible"]
     blocked = [m for m in matches if m.status == "blocked"]
+    closed = [m for m in matches if m.status == "closed"]
 
     def entry(m: Match) -> dict:
         return {
@@ -27,6 +28,7 @@ def build_plan(profile: Profile, today: date | None = None) -> dict:
             "country": m.opportunity["country"],
             "funding": m.opportunity["funding"],
             "deadline": m.opportunity["deadline"],
+            "deadline_note": m.opportunity.get("deadline_note", ""),
             "days_left": m.days_left,
             "score": m.score,
             "status": m.status,
@@ -59,10 +61,12 @@ def build_plan(profile: Profile, today: date | None = None) -> dict:
         "summary": {
             "eligible": len(eligible),
             "blocked": len(blocked),
+            "closed": len(closed),
             "total": len(matches),
         },
         "eligible": [entry(m) for m in eligible],
         "blocked": [entry(m) for m in blocked],
+        "closed": [entry(m) for m in closed],
         "this_week": this_week,
         "top_unblock_actions": [{"action": a, "unlocks": n} for a, n in top_unblock],
     }
