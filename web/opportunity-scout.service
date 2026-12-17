@@ -1,0 +1,17 @@
+[Unit]
+Description=Opportunity Scout web demo
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/opportunity-scout-web
+Environment=HOST=0.0.0.0
+Environment=PORT=8080
+ExecStart=/usr/bin/python3 /opt/opportunity-scout-web/app.py
+Restart=always
+RestartSec=3
+# Runs as root so PORT=80 also works; switch to a non-root user if using 8080+.
+User=root
+
+[Install]
+WantedBy=multi-user.target
