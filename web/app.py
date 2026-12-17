@@ -76,6 +76,11 @@ h3.sec{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--
 .itop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .itop b{font-size:16px;line-height:1.35}
 .score{flex:none;background:rgba(45,212,191,.16);color:var(--teal);border-radius:9px;padding:4px 10px;font-weight:800;font-size:14px}
+.scorebar{height:6px;border-radius:99px;background:rgba(255,255,255,.09);margin-top:11px;overflow:hidden}
+.scorebar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .6s ease}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.bento .step:first-child{grid-column:span 2;background:linear-gradient(135deg,rgba(45,212,191,.14),rgba(167,139,250,.12))}
+@media(max-width:900px){.bento{grid-template-columns:1fr}.bento .step:first-child{grid-column:auto}}
 .pill{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
 .pill.closed{color:var(--dim)}.pill.blocked{color:var(--gold);border-color:rgba(245,198,107,.4)}
 .meta{color:var(--mut);font-size:13.5px;margin-top:6px;line-height:1.6}
@@ -109,6 +114,10 @@ language, documents on hand — then says plainly: <b>eligible now</b>, <b>block
 <div class="step"><div class="n">1</div><b>Profile in</b><p>Age, education, language scores, passport and transcript — the facts that quietly decide eligibility.</p></div>
 <div class="step"><div class="n">2</div><b>Every rule checked</b><p>Each opportunity is tested rule by rule and ranked. Closed rounds are marked closed, never dressed up as open.</p></div>
 <div class="step"><div class="n">3</div><b>A plan, not a list</b><p>What to do this week, and which single document or test unlocks the most doors.</p></div>
+</div>
+<div class="bento">
+<div class="step"><b>Built for the overlooked</b><p>Vocational-college students, first-generation applicants, students without a transcript on hand or an IELTS score yet — the agent starts from where they actually are, not where brochures assume they are.</p></div>
+<div class="step"><b>Honest by design</b><p>Closed rounds are labelled closed. Blocked means blocked, with the exact fix attached.</p></div>
 </div></header>
 
 <main class="grid" id="demo">
@@ -146,7 +155,11 @@ RUDN Open Olympiad, LFX Mentorship, Global UGRAD, Google Summer of Code, Ausbild
 each linked to its official page. Deadlines move and rounds close (the LFX winter round above is already
 closed and shown as such): always confirm dates and rules on the official page before applying.
 The full version adds continuous web monitoring so the database refreshes itself, deadline alerts, and
-application drafting. Built by a vocational-college student who needed exactly this tool.</p>
+application drafting. Built by a vocational-college student who needed exactly this tool.<br>
+Design patterns adapted (layout only, reimplemented in dependency-free CSS) from MIT-licensed open source:
+<a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">shadcn/ui</a>,
+<a href="https://github.com/magicuidesign/magicui" target="_blank" rel="noopener">Magic UI</a> and
+<a href="https://github.com/Kiranism/next-shadcn-dashboard-starter" target="_blank" rel="noopener">next-shadcn-dashboard-starter</a>.</p>
 </div>
 <script>
 const PRESETS={
@@ -173,7 +186,8 @@ function item(e){const badge=e.status==='eligible'?`<span class="score">${e.scor
  <span class="funding">${esc(e.funding)}</span><br>
  <a href="${esc(e.url)}" target="_blank" rel="noopener">Official page ↗</a></div>
  ${e.blockers.map(b=>`<div class="blocker">✕ ${esc(b)}</div>`).join('')}
- ${e.next_actions.map(a=>`<div class="fix">→ ${esc(a)}</div>`).join('')}</article>`;}
+ ${e.next_actions.map(a=>`<div class="fix">→ ${esc(a)}</div>`).join('')}
+ ${e.status==='eligible'?`<div class="scorebar"><i style="width:${e.score}%"></i></div>`:''}</article>`;}
 async function run(){out.innerHTML='<h2>Action plan</h2><p class="loading">Scouting…</p>';
  try{const r=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},
  body:JSON.stringify(profile())});const p=await r.json();
